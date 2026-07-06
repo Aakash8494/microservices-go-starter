@@ -7,32 +7,23 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-// The Service Container (Sethji's Desk)
-type tripService struct {
-	database domain.TripRepository
+type service struct {
+	repo domain.TripRepository
 }
 
-// Opening the shop: Hires Sethji and assigns him a database (Chotu)
-func NewTripService(injectedDatabase domain.TripRepository) *tripService {
-	return &tripService{
-		database: injectedDatabase,
+func NewService(repo domain.TripRepository) *service {
+	return &service{
+		repo: repo,
 	}
 }
 
-// The core business logic: Processing the customer's request
-func (service *tripService) CreateTrip(
-	appContext context.Context,
-	customerRideRequest *domain.RideFareModel,
-) (*domain.TripModel, error) {
-
-	// Prep the final package (Sethji packing the box)
-	newTripRecord := &domain.TripModel{
+func (s *service) CreateTrip(ctx context.Context, fare *domain.RideFareModel) (*domain.TripModel, error) {
+	t := &domain.TripModel{
 		ID:       primitive.NewObjectID(),
-		UserID:   customerRideRequest.UserID,
+		UserID:   fare.UserID,
 		Status:   "pending",
-		RideFare: customerRideRequest,
+		RideFare: fare,
 	}
 
-	// Hand it to the database to be saved!
-	return service.database.CreateTrip(appContext, newTripRecord)
+	return s.repo.CreateTrip(ctx, t)
 }
