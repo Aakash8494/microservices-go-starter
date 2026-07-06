@@ -27,7 +27,7 @@ func handleTripPreview(w http.ResponseWriter, r *http.Request) {
 	reader := bytes.NewReader(jsonBody)
 
 	// TODO: Call trip service
-	resp, err := http.Post("http://trip-service:8083/preview", "application/json", reader)
+	resp, err := http.Post("http://localhost:8083/preview", "application/json", reader)
 	if err != nil {
 		log.Print(err)
 		return
