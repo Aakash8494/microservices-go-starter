@@ -49,9 +49,7 @@ if os.name == 'nt':
 local_resource(
   'trip-service-compile',
   trip_compile_cmd,
-  deps=['./services/trip-service', './shared'], 
-  labels="compiles"
-)
+  deps=['./services/trip-service', './shared'], labels="compiles")
 
 docker_build_with_restart(
   'ride-sharing/trip-service',
@@ -65,7 +63,7 @@ docker_build_with_restart(
   live_update=[
     sync('./build', '/app/build'),
     sync('./shared', '/app/shared'),
-  ],  
+  ],
 )
 
 k8s_yaml('./infra/development/k8s/trip-service-deployment.yaml')

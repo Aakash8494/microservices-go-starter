@@ -8,4 +8,3 @@ type RideFareModel struct {
 	PackageSlug       string // ex: van, luxury, sedan
 	TotalPriceInCents float64
 }
- 
